@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منطقة المطورين - المعلم الذكي</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Highlight.js for code syntax highlighting -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-dark.min.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html"><i class="fas fa-graduation-cap me-2"></i>المعلم الذكي</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">الرئيسية</a></li>
+                    <li class="nav-item"><a class="nav-link" href="features.html">المميزات</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">تواصل معنا</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="developer.html">للمطورين</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="bg-dark text-white py-5 text-center">
+        <div class="container">
+            <h1 class="fw-bold mb-3"><i class="fab fa-python text-warning me-2"></i> التقنيات المستخدمة</h1>
+            <p class="lead text-muted-light">كيف يعمل "المعلم الذكي" خلف الكواليس؟</p>
+        </div>
+    </header>
+
+    <!-- Tech Stack Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <h3 class="fw-bold text-primary mb-4">هيكلية النظام (System Architecture)</h3>
+                    <p class="lead">تم بناء الموقع باستخدام مزيج قوي من تقنيات الوجهات الأمامية والخلفية لضمان أفضل أداء
+                        وتجربة مستخدم.</p>
+
+                    <div class="list-group shadow-sm mb-4">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span><i class="fab fa-python text-primary me-2 ms-0"></i> <strong>Python
+                                    (Flask/Django)</strong></span>
+                            <span class="badge bg-primary rounded-pill">Backend</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span><i class="fab fa-html5 text-danger me-2 ms-0"></i> <strong>HTML5 &
+                                    CSS3</strong></span>
+                            <span class="badge bg-success rounded-pill">Frontend</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span><i class="fab fa-js text-warning me-2 ms-0"></i> <strong>JavaScript
+                                    (ES6+)</strong></span>
+                            <span class="badge bg-warning text-dark rounded-pill">Interactivity</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span><i class="fab fa-bootstrap text-purple me-2 ms-0" style="color: #6610f2;"></i>
+                                <strong>Bootstrap 5</strong></span>
+                            <span class="badge bg-info text-dark rounded-pill">Styling</span>
+                        </li>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <h3 class="fw-bold text-primary mb-4">مثال على الكود (Python)</h3>
+                    <p>نستخدم Python لمعالجة ملفات PDF واستخراج النصوص باستخدام مكتبات متقدمة.</p>
+                    <div class="card bg-dark border-0 shadow">
+                        <div class="card-header border-0 bg-secondary text-white d-flex justify-content-between">
+                            <small>pdf_processor.py</small>
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="card-body p-0">
+                            <pre><code class="language-python p-3 rounded-bottom">def extract_text(pdf_file):
+    import PyPDF2
+    
+    reader = PyPDF2.PdfReader(pdf_file)
+    text = ""
+    
+    for page in reader.pages:
+        text += page.extract_text()
+        
+    return summarize_content(text)
+
+def summarize_content(text):
+    # AI Processing Logic
+    return "Summary generated successfully"
+</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- API Documentation Section -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h3 class="fw-bold text-primary mb-4">توثيق الواجهة البرمجية (API Documentation)</h3>
+                    <p class="lead">يستخدم الموقع بنية JSON قياسية لتبادل البيانات بين الواجهة الأمامية والخلفية.</p>
+                </div>
+                <div class="col-lg-12">
+                    <div class="card bg-dark border-0 shadow">
+                        <div class="card-header border-0 bg-secondary text-white d-flex justify-content-between">
+                            <small>Response Format (JSON)</small>
+                            <span class="badge bg-success">POST /api/upload</span>
+                        </div>
+                        <div class="card-body p-0">
+                            <pre><code class="language-json p-3 rounded-bottom">{
+  "message": "File received...",
+  "filename": "example.pdf",
+  "summary": "HTML String with summary content...",
+  "explanation": "HTML String with detailed explanation...",
+  "quiz": [
+    {
+      "q": "Question here?",
+      "options": ["Option 1", "Option 2"],
+      "a": "Correct Answer"
+    }
+  ],
+  "flashcards": [
+    {
+      "q": "Concept Name",
+      "a": "Definition or explanation of the concept."
+    }
+  ]
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-12 text-center">
+                    <div class="p-5 bg-light rounded-4 shadow-sm border border-primary border-opacity-25">
+                        <h2 class="fw-bold mb-3">هل أنت مطور؟</h2>
+                        <p class="mb-4">يمكنك الاطلاع على التوثيق الكامل للمشروع والمساهمة في تطويره.</p>
+                        <button class="btn btn-outline-primary btn-lg rounded-pill px-5"><i
+                                class="fab fa-github me-2"></i> عرض المشروع على GitHub</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2025 المعلم الذكي. تم التطوير بواسطة <span class="text-warning">Python</span> & Web
+                Technologies.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Highlight JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

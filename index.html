@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المعلم الذكي - شرح وتلخيص الملفات</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html"><i class="fas fa-graduation-cap me-2"></i>المعلم الذكي</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">الرئيسية</a></li>
+                    <li class="nav-item"><a class="nav-link" href="features.html">المميزات</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">تواصل معنا</a></li>
+                    <li class="nav-item"><a class="nav-link" href="developer.html">للمطورين</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section text-center text-white d-flex align-items-center">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-4">حول ملفات PDF إلى دروس تفاعلية</h1>
+            <p class="lead mb-5">قم برفع ملفك وسيقوم الذكاء الاصطناعي بتلخيصه وشرحه لك في ثوانٍ.</p>
+            <a href="#upload-section"
+                class="btn btn-light btn-lg px-5 py-3 rounded-pill fw-bold shadow-lg start-btn">ابـــــدأ الآن</a>
+        </div>
+    </header>
+
+    <!-- Upload Section -->
+    <section id="upload-section" class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 text-center">
+                    <h2 class="mb-4 fw-bold text-primary">ارفع ملفك هنا</h2>
+                    <div class="upload-area p-5 bg-white rounded-4 shadow-sm border border-2 border-dashed"
+                        id="drop-zone">
+                        <div class="mb-3">
+                            <i class="fas fa-cloud-upload-alt fa-5x text-primary mb-3"></i>
+                        </div>
+                        <h4 class="mb-3">اسحب وأفلت ملف PDF هنا</h4>
+                        <p class="text-muted mb-4">أو اضغط لاختيار الملف من جهازك</p>
+                        <input type="file" id="file-input" class="d-none" accept=".pdf">
+                        <button class="btn btn-primary px-4 py-2 rounded-pill"
+                            onclick="document.getElementById('file-input').click()">اختيار ملف</button>
+                    </div>
+                    <div id="file-info" class="mt-3 d-none">
+                        <p class="fw-bold"><i class="fas fa-file-pdf text-danger me-2"></i> <span
+                                id="filename">filename.pdf</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading/Processing View -->
+    <section id="processing-section" class="py-5 d-none">
+        <div class="container text-center">
+            <div class="spinner-border text-primary" role="status" style="width: 4rem; height: 4rem;">
+                <span class="visually-hidden">جاري المعالجة...</span>
+            </div>
+            <h3 class="mt-4 text-secondary">جاري تحليل الملف واستخراج المعلومات...</h3>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results-section" class="py-5 bg-light d-none">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-header bg-white border-0 py-3">
+                            <h5 class="fw-bold text-primary mb-0"><i class="fas fa-list-ul me-2"></i> المحتويات</h5>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush" id="toc-list">
+                                <!-- Dynamic Content -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="card shadow-sm border-0 mb-4">
+                        <div class="card-body">
+                            <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active rounded-pill px-4" id="pills-summary-tab"
+                                        data-bs-toggle="pill" data-bs-target="#pills-summary" type="button"
+                                        role="tab">الملخص</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link rounded-pill px-4" id="pills-explain-tab"
+                                        data-bs-toggle="pill" data-bs-target="#pills-explain" type="button"
+                                        role="tab">الشرح المفصل</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link rounded-pill px-4" id="pills-quiz-tab" data-bs-toggle="pill"
+                                        data-bs-target="#pills-quiz" type="button" role="tab">اختبار قصير</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link rounded-pill px-4" id="pills-flashcards-tab"
+                                        data-bs-toggle="pill" data-bs-target="#pills-flashcards" type="button"
+                                        role="tab">بطاقات المذاكرة</button>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="pills-tabContent">
+                                <div class="tab-pane fade show active" id="pills-summary" role="tabpanel">
+                                    <h4 class="mb-3">ملخص الملف</h4>
+                                    <div id="summary-content" class="lh-lg text-secondary">
+                                        <!-- Content goes here -->
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="pills-explain" role="tabpanel">
+                                    <h4 class="mb-3">الشرح المفصل</h4>
+                                    <div id="explain-content" class="lh-lg text-secondary">
+                                        <!-- Content goes here -->
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="pills-quiz" role="tabpanel">
+                                    <h4 class="mb-3">اختبار معلوماتك</h4>
+                                    <div id="quiz-content">
+                                        <!-- Content goes here -->
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="pills-flashcards" role="tabpanel">
+                                    <h4 class="mb-3">بطاقات المذاكرة</h4>
+                                    <p class="text-muted mb-4 small"><i class="fas fa-info-circle me-1"></i> اضغط على
+                                        البطاقة لقلبها</p>
+                                    <div id="flashcards-content" class="row g-4">
+                                        <!-- Content goes here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2025 المعلم الذكي. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>

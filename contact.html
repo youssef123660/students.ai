@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل معنا - المعلم الذكي</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html"><i class="fas fa-graduation-cap me-2"></i>المعلم الذكي</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">الرئيسية</a></li>
+                    <li class="nav-item"><a class="nav-link" href="features.html">المميزات</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">تواصل معنا</a></li>
+                    <li class="nav-item"><a class="nav-link" href="developer.html">للمطورين</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="bg-light py-5 text-center">
+        <div class="container">
+            <h1 class="fw-bold text-primary mb-3">تواصل معنا</h1>
+            <p class="lead text-muted">نحن هنا للإجابة على جميع استفساراتك</p>
+        </div>
+    </header>
+
+    <!-- Contact Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <!-- Contact Info -->
+                <div class="col-lg-4 mb-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <h4 class="fw-bold mb-4 text-primary">معلومات الاتصال</h4>
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="flex-shrink-0 bg-primary bg-opacity-10 p-3 rounded-circle text-primary">
+                                    <i class="fas fa-envelope fa-lg"></i>
+                                </div>
+                                <div class="ms-3 me-3">
+                                    <h6 class="mb-0 fw-bold">البريد الإلكتروني</h6>
+                                    <p class="text-muted mb-0">support@smartteacher.com</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="flex-shrink-0 bg-primary bg-opacity-10 p-3 rounded-circle text-primary">
+                                    <i class="fas fa-phone fa-lg"></i>
+                                </div>
+                                <div class="ms-3 me-3">
+                                    <h6 class="mb-0 fw-bold">الهاتف</h6>
+                                    <p class="text-muted mb-0">+20 123 456 7890</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <div class="flex-shrink-0 bg-primary bg-opacity-10 p-3 rounded-circle text-primary">
+                                    <i class="fas fa-map-marker-alt fa-lg"></i>
+                                </div>
+                                <div class="ms-3 me-3">
+                                    <h6 class="mb-0 fw-bold">العنوان</h6>
+                                    <p class="text-muted mb-0">القاهرة، مصر</p>
+                                </div>
+                            </div>
+
+                            <hr class="my-4">
+                            <h6 class="fw-bold mb-3">تابعنا على</h6>
+                            <div>
+                                <a href="#" class="btn btn-outline-primary rounded-circle me-2"><i
+                                        class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="btn btn-outline-info rounded-circle me-2"><i
+                                        class="fab fa-twitter"></i></a>
+                                <a href="#" class="btn btn-outline-danger rounded-circle"><i
+                                        class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow h-100">
+                        <div class="card-body p-4">
+                            <h4 class="fw-bold mb-4 text-primary">أرسل لنا رسالة</h4>
+                            <form>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="name" class="form-label fw-bold">الاسم</label>
+                                        <input type="text" class="form-control" id="name" placeholder="أدخل اسمك">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="email" class="form-label fw-bold">البريد الإلكتروني</label>
+                                        <input type="email" class="form-control" id="email"
+                                            placeholder="name@example.com">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="subject" class="form-label fw-bold">الموضوع</label>
+                                    <input type="text" class="form-control" id="subject" placeholder="عنوان الرسالة">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="message" class="form-label fw-bold">الرسالة</label>
+                                    <textarea class="form-control" id="message" rows="5"
+                                        placeholder="اكتب رسالتك هنا..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100 fw-bold py-2 rounded-pill">إرسال
+                                    الرسالة</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2025 المعلم الذكي. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
